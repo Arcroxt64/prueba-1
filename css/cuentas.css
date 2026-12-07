@@ -1,0 +1,108 @@
+[hidden] {
+  display: none !important;
+}
+
+.cabecera-verificacion {
+  display: flex;
+}
+
+.verificacion {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.verificacion .card {
+  margin-top: 16px;
+}
+
+.dialogo-cuenta {
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+  overflow: auto;
+}
+
+.dialogo-cuenta::backdrop {
+  background: #0f172a88;
+}
+
+.cuenta-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cuenta-cabecera h2 {
+  flex: 1;
+  margin: 0;
+}
+
+.cuenta-cabecera button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+}
+
+.lista-cuenta {
+  display: grid;
+  gap: 8px;
+}
+
+.lista-cuenta button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.lista-cuenta .peligro {
+  color: #8b211b;
+  border-color: #8b211b;
+  background: #fff2f0;
+}
+
+#cuenta-identidad {
+  overflow-wrap: anywhere;
+}
+
+#cuenta-avatar,
+#cuenta-foto-previa {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#abrir-cuenta {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+}
+
+#cuenta-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+html.cuenta-texto-grande {
+  font-size: 112.5%;
+}
+
+html.cuenta-texto-grande body {
+  font-size: 1.1rem;
+}
+
+html.cuenta-contraste {
+  --g: #00564b;
+  --gd: #00493f;
+  --ink: #000;
+  --mut: #303030;
+  --bg: #fff;
+  --ln: #424242;
+}
+
+html.cuenta-contraste :focus-visible {
+  outline-color: #a84300;
+}

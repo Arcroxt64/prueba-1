@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlertaZonal · Tu comunidad empieza contigo</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/cuentas.css">
+  <script src="../js/chat-insertar.js" defer></script>
+</head>
+<body data-auth="1">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M18 14c2 .6 3 2.5 3 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.5 1.5 7.5 9 9-7.5 1.5-8.4 4.5-9 9-.6-4.5-1.5-7.5-9-9 7.5-1.5 8.4-4.5 9-9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 010 6H9a3 3 0 000 6h6.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 4h6v16h-6"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></symbol>
+  </svg>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="side">
+      <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+
+    <a class="logo" href="#login">
+      <span class="lg"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span>
+      <span>Alerta<b>Zonal</b></span>
+    </a>
+
+    <div class="seg" role="group" aria-label="Perfil de usuario">
+      <button type="button" data-role="ciu" class="on" aria-pressed="true">Ciudadanía</button>
+      <button type="button" data-role="mun" aria-pressed="false">Gestión municipal</button>
+      <button type="button" data-role="lid" aria-pressed="false">Liderazgo vecinal</button>
+    </div>
+
+    <div class="tr">
+      <a class="ghost auth-only" href="#login">Volver al inicio</a>
+      <a class="btn-o auth-only" href="#registro">Crear cuenta</a>
+      <button type="button" class="ib app-only" id="bell" aria-label="Alertas en tu zona">
+        <svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>
+        <i class="dot"></i>
+      </button>
+      <button type="button" class="av app-only" id="abrir-cuenta" aria-label="Abrir opciones de cuenta" aria-haspopup="dialog" aria-controls="dialogo-cuenta">
+        <svg id="cuenta-icono" class="i" aria-hidden="true"><use href="#i-user"/></svg>
+        <img id="cuenta-avatar" alt="" hidden>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="side app-only" id="side" aria-label="Navegación">
+      <nav class="side-nav" data-mode="ciu" aria-label="Menú ciudadanía">
+        <a href="#inicio"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Inicio</a>
+        <a href="#mapa"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg>Mapa</a>
+        <a href="#reportar"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Reportar incidencia</a>
+        <a href="#reportes"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Mis reportes</a>
+        <a href="#comunidad"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Comunidad</a>
+      </nav>
+
+      <nav class="side-nav" data-mode="mun" aria-label="Menú municipal" hidden>
+        <a href="#panel"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Panel general</a>
+        <a href="#panel#bandeja"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Incidencias</a>
+        <a href="#panel#cuadrillas"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Cuadrillas</a>
+        <a href="#avisos"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Avisos públicos</a>
+        <a href="#indicadores"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Indicadores</a>
+      </nav>
+
+      <nav class="side-nav" data-mode="lid" aria-label="Menú líder vecinal" hidden>
+        <a href="#lider"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Resumen vecinal</a>
+        <a href="#indicadores"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg>Indicadores sector</a>
+        <a href="#comunidad"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Comunidad y respaldo</a>
+        <a href="#obras"><svg class="i" aria-hidden="true"><use href="#i-build"/></svg>Obras y presupuesto</a>
+      </nav>
+
+      <div class="verif" id="tarjeta-verificada">
+        <button id="b-cerrar-verificada" class="cerrar-verificada" type="button" aria-label="Cerrar aviso de cuenta verificada" title="Cerrar aviso">×</button>
+        <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+        <b>Tu cuenta está verificada</b>
+        <small id="vtxt">Domicilio validado en Sector 4</small>
+      </div>
+    </aside>
+
+    <main id="contenido">
+
+      <!-- LOGIN -->
+      <section class="view" id="v-login" hidden>
+        <div class="auth">
+          <div class="auth-l">
+            <p class="tag"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg> Juntos por un mejor distrito</p>
+            <h1>Tu comunidad empieza contigo.</h1>
+            <p class="mut">Reporta lo que sucede en tu zona, conoce el avance de tus incidencias y conecta con tu municipalidad y líderes vecinales.</p>
+            <div class="mapa mini" aria-hidden="true">
+              <span class="loc"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>San Juan de Lurigancho</span>
+              <i class="pn o" style="left:50%;top:38%"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg></i>
+              <i class="pn b" style="left:36%;top:62%"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></i>
+              <i class="pn g" style="left:64%;top:66%"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></i>
+              <div class="mcard"><b>40 historias de usuario activas</b><small>Ciudadanía · Municipio · Líderes</small></div>
+            </div>
+          </div>
+
+          <div class="auth-r">
+            <h2>Inicio de sesión</h2>
+            <p class="mut">Ingresa a tu cuenta y sigue mejorando tu comunidad.</p>
+            <form id="f-login">
+              <label for="le">Correo electrónico</label>
+              <div class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+                <input id="le" type="email" value="valeria@alertazonal.pe" placeholder="nombre@correo.com" autocomplete="username" maxlength="254" required>
+              </div>
+              <small class="er"></small>
+
+              <label for="lp">Contraseña</label>
+              <div class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+                <input id="lp" type="password" value="alerta123" placeholder="Ingresa tu contraseña" autocomplete="current-password" maxlength="128" required>
+              </div>
+              <small class="er"></small>
+
+              <div class="fila sp">
+                <label class="chk"><input id="login-recordar" type="checkbox"> Recordarme</label>
+                <button class="btn-o" type="button" id="b-cuenta-demo">Usar cuenta demo</button>
+              </div>
+
+              <button class="btn dark" type="submit">
+                <svg class="i" aria-hidden="true"><use href="#i-login"/></svg> Iniciar sesión
+              </button>
+              <p class="estado" id="login-estado" role="status"></p>
+            </form>
+
+            <p class="c mut">¿No tienes una cuenta? <a class="lnk" href="#registro">Regístrate</a></p>
+            <p class="c"><a class="lnk" href="#mapa">Explorar el mapa público</a></p>
+            <p class="okb"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg> Usa datos ficticios para probar AlertaZonal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGISTRO (HU-025) -->
+      <section class="view" id="v-registro" hidden>
+        <div class="wrap">
+          <p class="tag">Acceso / Paso 1 de 2</p>
+          <h1 class="h1s">Crea tu cuenta</h1>
+          <p class="mut">Una identidad verificada para una comunidad más segura.</p>
+
+          <div class="grid2">
+            <form id="f-registro" class="form">
+              <h3>Tus datos</h3>
+              <label for="nombre">Nombres y apellidos</label>
+              <input id="nombre" maxlength="60" placeholder="Valeria Mendoza" required type="text">
+
+              <label for="dni">DNI</label>
+              <input id="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="Ingresa 8 dígitos" required type="text">
+
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" autocomplete="email" maxlength="254" placeholder="valeria@correo.com" required type="email">
+
+              <label for="cel">Celular</label>
+              <input id="cel" placeholder="987654321" pattern="[0-9]{9}" maxlength="9" required type="text">
+
+              <label for="clave">Contraseña</label>
+              <input id="clave" minlength="6" maxlength="128" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required type="password">
+
+              <div>
+                <input id="acepto" required type="checkbox">
+                <label for="acepto">Confirmo que usaré datos ficticios para la demostración.</label>
+              </div>
+
+              <button class="btn" type="submit">Continuar a la verificación</button>
+              <p class="estado" id="registro-estado" role="status"></p>
+            </form>
+
+            <div class="card">
+              <h3>Verifica y participa</h3>
+              <ol>
+                <li><b>Completa tus datos.</b> Validamos el formato del DNI (8 dígitos) y celular (9 dígitos).</li>
+                <li><b>Confirma tu identidad.</b> En el segundo paso verás el código de demostración.</li>
+                <li><b>Únete a tu sector.</b> Valida tu domicilio para participar.</li>
+              </ol>
+              <p class="estado">Tus datos personales no se muestran al compartir un reporte.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view verificacion" id="v-verificacion" hidden>
+        <a class="lnk" href="#registro">← Volver al registro</a>
+        <p class="tag">Acceso / Paso 2 de 2</p>
+        <h1>Verifica tu cuenta</h1>
+        <div class="card">
+          <p id="correo-verificacion"></p>
+          <form class="form" id="f-verificar" hidden>
+            <p>Código de demostración <strong>159852</strong>. El envío de correo es simulado.</p>
+            <label for="cod">Código de seis dígitos</label>
+            <input id="cod" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
+            <button class="btn" type="submit">Verificar cuenta</button>
+          </form>
+          <p class="estado" id="vm" role="status"></p>
+          <a class="btn" id="ir-login" href="#login" hidden>Ir a inicio de sesión</a>
+        </div>
+      </section>
+
+      <!-- INICIO CIUDADANO (HU-001, HU-002, HU-003, HU-034) -->
+      <section class="view" id="v-inicio" hidden>
+        <div class="enc">
+          <div>
+            <h1 class="h1s" id="saludo-cuenta">Hola</h1>
+            <p class="mut">Juntos hacemos que nuestro distrito funcione mejor.</p>
+          </div>
+          <div class="fila">
+            <button class="btn-o btn-alerta" id="b-panico" type="button">
+              <svg class="i" aria-hidden="true"><use href="#i-warn"/></svg> Alerta seguridad ya
+            </button>
+            <a class="btn" href="#reportar">
+              <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Reportar incidencia
+            </a>
+          </div>
+        </div>
+
+        <div id="panico-ok" class="estado" role="status"></div>
+
+        <div class="grid2">
+          <div class="card dark">
+            <p class="tag w">MAPA EN VIVO</p>
+            <h3>¿Qué ocurre cerca de ti?</h3>
+            <div class="mapa mini" aria-hidden="true">
+              <span class="loc"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>San Juan de Lurigancho</span>
+              <i class="pn o" style="left:50%;top:38%"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg></i>
+              <i class="pn b" style="left:36%;top:62%"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></i>
+              <i class="pn g" style="left:64%;top:66%"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></i>
+              <div class="mcard"><b id="inicio-count">5 incidencias cerca de ti</b><small>Actualizado en tiempo real</small></div>
+            </div>
+            <a class="lnk w" href="#mapa">Abrir mapa con filtros ›</a>
+          </div>
+
+          <div>
+            <div class="card grad">
+              <span class="tile"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span>
+              <h3>¿Encontraste un problema?</h3>
+              <p>Adjunta foto, video o audio, confirma la ubicación y nosotros nos encargamos.</p>
+              <a class="btn white" href="#reportar">
+                <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Crear reporte
+              </a>
+            </div>
+
+            <div class="card" id="ultimo-rep-card"></div>
+          </div>
+        </div>
+
+        <div class="enc sm">
+          <div>
+            <h2 id="titulo-alertas">Alertas en tu zona</h2>
+            <p class="mut">Obras, cierres y servicios que pueden afectar tu ruta.</p>
+          </div>
+          <a class="lnk" href="#mapa">Ver todas</a>
+        </div>
+        <div id="alertas" class="cols"></div>
+      </section>
+
+      <!-- MAPA (HU-017, HU-029) -->
+      <section class="view" id="v-mapa" hidden>
+        <div class="card dark" id="c-mapa">
+          <p class="tag w">Mapa de demostración</p>
+          <h1 class="h1s">Resumen público por distrito</h1>
+          <p>Explora incidencias y avisos por distrito y sector. El mapa es esquemático y los marcadores morados con borde discontinuo señalan avisos.</p>
+          <div class="fila">
+            <label for="m-distrito">Distrito</label>
+            <select id="m-distrito"></select>
+            <label for="m-sector">Sector</label>
+            <select id="m-sector">
+              <option value="">Todos</option>
+              <option>Norte</option>
+              <option>Centro</option>
+              <option>Sur</option>
+            </select>
+            <label for="m-cat">Categoría</label>
+            <select id="m-cat"><option value="">Todas</option></select>
+
+            <label for="m-est">Estado</label>
+            <select id="m-est">
+              <option value="">Todos</option>
+              <option>Registrado</option>
+              <option>En proceso</option>
+              <option>Atendido</option>
+            </select>
+
+            <input id="m-calor" type="checkbox">
+            <label for="m-calor">Zonas críticas (mapa de calor)</label>
+          </div>
+          <p id="m-resumen" role="status"></p>
+          <div class="mapa por-distrito" id="mapa-box" role="group" aria-label="Mapa de incidencias"></div>
+          <p id="m-info" role="status">Selecciona un marcador para ver el detalle.</p>
+        </div>
+        <section class="card avisos-distrito" aria-labelledby="m-avisos-titulo">
+          <h2 id="m-avisos-titulo">Avisos del distrito</h2>
+          <div id="mapa-avisos" class="cols"></div>
+        </section>
+      </section>
+
+      <!-- REPORTAR INCIDENCIA (HU-001, HU-008, HU-011, HU-019, HU-033, HU-035) -->
+      <section class="view" id="v-reportar" hidden>
+        <h1 class="h1s">Reportar incidencia</h1>
+        <p class="mut">Adjunta evidencia, confirma ubicación y obtén tu código de seguimiento.</p>
+
+        <div class="modal">
+          <div class="card" id="nuevo">
+            <h3>Nuevo reporte</h3>
+
+            <form class="form" id="f-reporte">
+              <label class="dropzone" for="foto" id="drop-label">
+                📷 Haz clic aquí para seleccionar fotos, videos o audios<br>
+                <span class="mut" id="foto-info">Formatos permitidos · máximo 20 MB</span>
+              </label>
+              <input accept="image/*,video/*,audio/*" multiple hidden id="foto" type="file">
+              <div id="foto-preview" class="fila"></div>
+
+              <div class="cols">
+                <div>
+                  <label for="cat">Categoría</label>
+                  <select id="cat" required>
+                    <option value="">Selecciona</option>
+                    <option>Bache</option>
+                    <option>Desmonte</option>
+                    <option>Área verde dañada</option>
+                    <option>Basura</option>
+                    <option>Alumbrado</option>
+                    <option>Inseguridad / abuso</option>
+                    <option>Accesibilidad (calles y cerros)</option>
+                    <option>Corte de servicio básico</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="urg">Urgencia</label>
+                  <select id="urg">
+                    <option>Media</option>
+                    <option>Alta</option>
+                    <option>Crítica</option>
+                  </select>
+                </div>
+              </div>
+
+              <label for="desc">Descripción</label>
+              <textarea id="desc" minlength="8" placeholder="Describe el problema y alguna referencia..." required rows="3"></textarea>
+
+              <fieldset class="ubic-reporte">
+                <legend>Ubicación de la incidencia</legend>
+                <label for="r-distrito">Distrito</label>
+                <select id="r-distrito"></select>
+                <label for="r-referencia">Calle, cruce o referencia (opcional)</label>
+                <div class="fila-ubicacion">
+                  <input id="r-referencia" type="text" maxlength="100" placeholder="Ej.: esquina de la avenida principal">
+                  <button class="btn btn-pin" id="b-ubic-manual" type="button" aria-label="Marcar ubicación en el mapa" aria-controls="ubic-manual" aria-expanded="false" title="Marcar ubicación en el mapa">
+                    <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+                  </button>
+                </div>
+                <div class="ubic">
+                  <span class="mut" id="gps" role="status">Sin ubicación confirmada</span>
+                  <button class="btn-o" id="b-gps" type="button">Detectar GPS</button>
+                </div>
+                <div id="ubic-manual" hidden>
+                  <p id="ubic-instrucciones">Toca un punto o mueve el marcador con las flechas del teclado. Luego confirma la ubicación.</p>
+                  <div id="ubic-mapa" class="mapa por-distrito mapa-selector" tabindex="0" role="group" aria-label="Seleccionar ubicación en el mapa esquemático" aria-describedby="ubic-instrucciones">
+                    <span class="pin pin-manual" id="ubic-pin" aria-hidden="true"></span>
+                  </div>
+                  <p class="mut" id="ubic-sector" role="status"></p>
+                  <button class="btn-o" type="button" id="b-confirmar-ubic">Confirmar ubicación</button>
+                </div>
+              </fieldset>
+
+              <div>
+                <input id="anon" type="checkbox">
+                <label for="anon">Reportar de forma anónima (oculta nombre, DNI y celular)</label>
+              </div>
+
+              <div>
+                <input id="offline" type="checkbox">
+                <label for="offline">Sin conexión: guardar y enviar luego</label>
+              </div>
+
+              <div class="fila">
+                <button class="btn-o" type="reset" id="b-reset-rep">Limpiar</button>
+                <button class="btn" type="submit">Enviar reporte</button>
+              </div>
+            </form>
+
+            <div class="estado" id="conf" role="status"></div>
+            <div class="estado" id="b-pend" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIS REPORTES Y SEGUIMIENTO (HU-002, HU-010, HU-015, HU-018, HU-026, HU-027) -->
+      <section class="view" id="v-reportes" hidden>
+        <div class="enc">
+          <div>
+            <h1 class="h1s">Mis reportes</h1>
+            <p class="mut">Consulta el avance, adjunta nuevas evidencias y comparte tus incidencias.</p>
+          </div>
+          <a class="btn" href="#reportar"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Nuevo reporte</a>
+        </div>
+
+        <div id="hist"></div>
+
+        <div class="card" id="seguimiento">
+          <h3>Seguimiento del reporte</h3>
+          <div class="fila">
+            <label for="codigo">Código de seguimiento</label>
+            <input id="codigo" placeholder="AZ-1042" style="max-width:170px" type="text">
+            <button class="btn" id="b-seg" type="button">Consultar reporte</button>
+            <input id="sms" type="checkbox">
+            <label for="sms">Avisarme por SMS</label>
+          </div>
+          <div class="estado" id="seg" role="status"></div>
+        </div>
+      </section>
+
+      <!-- COMUNIDAD Y PERMISOS (HU-009, HU-014, HU-016, HU-023, HU-031, HU-036) -->
+      <section class="view" id="v-comunidad" hidden>
+        <h1 class="h1s">Comunidad y participación</h1>
+        <p class="mut">Contenido reservado para vecinos con domicilio validado · Sector 4.</p>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Únete a tu comunidad</h3>
+            <label for="sector">Sector</label>
+            <select id="sector">
+              <option value="">Selecciona</option>
+              <option>Sector 4 · Av. Los Próceres</option>
+              <option>Sector Cerro Alto</option>
+            </select>
+            <div class="fila">
+              <button class="btn" id="b-unir" type="button">Solicitar unirme</button>
+            </div>
+            <div class="estado" id="u-ok" role="status"></div>
+          </div>
+
+          <div class="card" id="l-miem">
+            <h3>Administrar Sector 4</h3>
+            <ul class="sinpunto" id="miembros"></ul>
+            <div class="fila">
+              <input aria-label="Nuevo vecino" id="nm" placeholder="Nombre del vecino" type="text">
+              <button class="btn-o" id="b-add" type="button">Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="l-resp">
+          <h3>Respaldo formal a reportes (HU-031 / HU-009)</h3>
+          <div class="tabla-scroll">
+            <table>
+              <thead>
+                <tr><th>Código</th><th>Tipo</th><th>Descripción</th><th>Respaldos</th><th>Acción</th></tr>
+              </thead>
+              <tbody id="resp"></tbody>
+            </table>
+          </div>
+          <p class="mut" id="resp-nota"></p>
+        </div>
+
+        <div class="grid2">
+          <div class="card" id="l-pet">
+            <h3>Nueva petición colectiva (HU-023)</h3>
+            <form class="form" id="f-pet">
+              <label for="p-asu">Título</label>
+              <input id="p-asu" placeholder="Iluminación para el parque Los Pinos" required type="text">
+
+              <label for="p-dias">Plazo de respuesta (días)</label>
+              <input id="p-dias" max="60" min="1" required type="number" value="30">
+
+              <button class="btn" type="submit">Registrar petición</button>
+            </form>
+            <div class="estado" id="p-ok" role="status"></div>
+          </div>
+
+          <div class="card" id="c-permisos">
+            <h3>Permisos de comercio ambulante (HU-036)</h3>
+            <form class="form" id="f-permiso">
+              <label for="per-neg">Giro o puesto</label>
+              <input id="per-neg" placeholder="Ej. Juguería móvil · Paradero 4" required type="text">
+              <label for="per-vig">Vigencia hasta</label>
+              <input id="per-vig" required type="date">
+              <button class="btn-o" type="submit">Registrar permiso</button>
+            </form>
+            <div class="estado" id="per-ok" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL MUNICIPAL (HU-004, HU-005, HU-006, HU-020, HU-021, HU-030, HU-037, HU-038, HU-040) -->
+      <section class="view" id="v-panel" hidden>
+        <div class="enc">
+          <div>
+            <p class="tag">Centro de operaciones</p>
+            <h1 class="h1s">Panel municipal</h1>
+            <p class="mut">Incidencias de San Juan de Lurigancho · Actualización en tiempo real</p>
+          </div>
+          <a class="btn dark" href="#avisos">
+            <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Publicar aviso
+          </a>
+        </div>
+
+        <div class="kpis">
+          <div class="card"><svg class="i t t-b" aria-hidden="true"><use href="#i-doc"/></svg><b class="num" id="k-hoy">0</b>Incidencias hoy<small>+12%</small></div>
+          <div class="card"><svg class="i t t-o" aria-hidden="true"><use href="#i-clock"/></svg><b class="num" id="k-pend">0</b>Pendientes<small>En revisión</small></div>
+          <div class="card"><svg class="i t t-g" aria-hidden="true"><use href="#i-route"/></svg><b class="num" id="k-aten">0</b>En atención<small>8 cuadrillas</small></div>
+          <div class="card"><svg class="i t t-g" aria-hidden="true"><use href="#i-check"/></svg><b class="num" id="k-res">0%</b>Resueltas<small>Este mes</small></div>
+        </div>
+
+        <div class="grid2 w2">
+          <div class="card" id="bandeja">
+            <h3>Bandeja de incidencias</h3>
+            <p class="mut">Ordenadas por urgencia e impacto ciudadano.</p>
+
+            <div class="fila">
+              <input id="fbusq" placeholder="Buscar código o detalle..." type="text" style="max-width:220px">
+              <label for="fpri">Prioridad</label>
+              <select id="fpri">
+                <option value="">Todas</option>
+                <option>Crítica</option>
+                <option>Alta</option>
+                <option>Media</option>
+              </select>
+
+              <label for="fest">Estado</label>
+              <select id="fest">
+                <option value="">Todos</option>
+                <option>Registrado</option>
+                <option>En proceso</option>
+                <option>Atendido</option>
+              </select>
+            </div>
+
+            <div class="tabla-scroll">
+              <table>
+                <caption class="sr">Bandeja de incidencias</caption>
+                <thead>
+                  <tr>
+                    <th>Código / incidencia</th>
+                    <th>Área</th>
+                    <th>Prioridad</th>
+                    <th>Asignación</th>
+                    <th>Estado</th>
+                    <th><span class="sr">Acción</span></th>
+                  </tr>
+                </thead>
+                <tbody id="bandeja-b"></tbody>
+              </table>
+            </div>
+
+            <div id="detalle" class="estado" role="status"></div>
+          </div>
+
+          <div>
+            <div class="card" id="cuadrillas">
+              <div class="fila sp">
+                <h3>Cuadrillas en campo</h3>
+                <span class="live">En vivo</span>
+              </div>
+              <p class="mut">8 activas · 2 disponibles</p>
+              <div class="mapa mini" aria-hidden="true">
+                <span class="loc"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>San Juan de Lurigancho</span>
+                <i class="pn o" style="left:50%;top:38%"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg></i>
+                <i class="pn b" style="left:36%;top:62%"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></i>
+                <i class="pn g" style="left:64%;top:66%"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></i>
+                <div class="mcard"><b>Unidades desplegadas</b><small>Patrullaje y cuadrillas activas</small></div>
+              </div>
+            </div>
+
+            <div class="card amb">
+              <b><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg> Caso con alta movilización</b>
+              <p>Zonas críticas recurrentes: <b id="zc"></b></p>
+              <a class="lnk" href="#mapa">Ver mapa de calor →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESUMEN LÍDER VECINAL (HU-007, HU-012, HU-013, HU-032) -->
+      <section class="view" id="v-lider" hidden>
+        <div class="enc">
+          <div>
+            <p class="tag">Cuenta dirigente validada</p>
+            <h1 class="h1s">Resumen del Sector 4</h1>
+            <p class="mut">Fiscaliza la gestión municipal, respalda reclamos y da continuidad vecinal.</p>
+          </div>
+          <button class="btn" id="b-exp-lider" type="button">Exportar historial de gestión (HU-032)</button>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Comparación de desempeño entre sectores (HU-012)</h3>
+            <div class="tabla-scroll">
+              <table>
+                <thead><tr><th>Sector</th><th>Tiempo promedio resp.</th><th>% Resueltas</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Sector 4 (Tu sector)</b></td><td>18 h</td><td>78%</td><td><span class="pri p-Media">Óptimo</span></td></tr>
+                  <tr><td>Sector 5</td><td>26 h</td><td>69%</td><td><span class="pri p-Alta">Demora moderada</span></td></tr>
+                  <tr><td>Sector 6</td><td>21 h</td><td>74%</td><td><span class="pri p-Media">Estable</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Transferencia de gestión a nueva junta (HU-013)</h3>
+            <p class="mut">Traspasa reclamos, contactos y evidencias del Sector 4 a la directiva entrante.</p>
+            <label for="tr-dni">DNI del nuevo dirigente validado</label>
+            <input id="tr-dni" maxlength="8" placeholder="8 dígitos" type="text">
+            <div class="fila">
+              <button class="btn-o" id="b-transfer" type="button">Iniciar transferencia</button>
+            </div>
+            <div class="estado" id="tr-ok" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OBRAS Y PRESUPUESTO (HU-024) -->
+      <section class="view" id="v-obras" hidden>
+        <h1 class="h1s">Obras y presupuesto participativo</h1>
+        <p class="mut">Rendición de cuentas del presupuesto asignado y ejecutado en Sector 4.</p>
+        <div class="cols">
+          <article class="card">
+            <h3>Parque Los Jardines · 68%</h3>
+            <div class="barra"><span style="width:68%"></span></div>
+            <p class="mut">Asignado: S/ 480,000 · Ejecutado: S/ 326,400</p>
+          </article>
+          <article class="card">
+            <h3>Pistas Av. Central · 42%</h3>
+            <div class="barra"><span style="width:42%"></span></div>
+            <p class="mut">Asignado: S/ 1,200,000 · Ejecutado: S/ 504,000</p>
+          </article>
+          <article class="card">
+            <h3>Luminarias Sector 4 · 91%</h3>
+            <div class="barra"><span style="width:91%"></span></div>
+            <p class="mut">Asignado: S/ 280,000 · Ejecutado: S/ 254,800</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- AVISOS PÚBLICOS (HU-022, HU-039) -->
+      <section class="view" id="v-avisos" hidden>
+        <h1 class="h1s">Avisos públicos</h1>
+        <p class="mut">Comunica obras, cierres y alertas a la población.</p>
+
+        <div class="card" id="m-avisos">
+          <h3>Publicar aviso a la población</h3>
+          <form class="form" id="f-aviso">
+            <label for="a-tipo">Tipo</label>
+            <select id="a-tipo">
+              <option>Obra</option>
+              <option>Cierre de vía</option>
+              <option>Alerta</option>
+              <option>Comunicado de avance</option>
+            </select>
+
+            <div class="cols">
+              <div>
+                <label for="a-distrito">Distrito</label>
+                <select id="a-distrito"></select>
+              </div>
+              <div>
+                <label for="a-sector">Sector</label>
+                <select id="a-sector">
+                  <option>Centro</option>
+                  <option>Norte</option>
+                  <option>Sur</option>
+                </select>
+              </div>
+            </div>
+            <label for="a-txt">Mensaje</label>
+            <textarea id="a-txt" required rows="2" maxlength="600" placeholder="Indica zona afectada, horario y ruta alterna..."></textarea>
+
+            <div class="fila">
+              <button class="btn" type="submit">Publicar aviso en la demo</button>
+              <button class="btn-o" type="button" id="b-borrador-aviso">Guardar borrador</button>
+            </div>
+          </form>
+          <div class="estado" id="a-ok" role="status"></div>
+        </div>
+      </section>
+
+      <!-- INDICADORES (HU-007, HU-028) -->
+      <section class="view" id="v-indicadores" hidden>
+        <h1 class="h1s">Indicadores</h1>
+        <p class="mut">Seguimiento de la gestión por zona.</p>
+
+        <div class="card" id="m-ind">
+          <h3>Indicadores y reportes</h3>
+          <p>Descarga el reporte estadístico mensual por zona y cuadrilla.</p>
+          <button class="btn" id="b-pdf" type="button">Generar reporte mensual (PDF / Resumen)</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="foot">© 2026 AlertaZonal · Zona Smart · UPC · 1ASI0784 HCI for UX Design · Prototipo académico con datos ficticios</footer>
+
+  <dialog class="dialogo-cuenta" id="dialogo-cuenta" aria-labelledby="cuenta-titulo">
+    <div class="cuenta-cabecera">
+      <button class="btn-o" id="cuenta-atras" type="button" hidden>← Atrás</button>
+      <h2 id="cuenta-titulo" tabindex="-1">Mi cuenta</h2>
+      <button class="btn-o" id="cuenta-cerrar" type="button" aria-label="Cerrar opciones de cuenta">×</button>
+    </div>
+    <div data-cuenta-panel="menu">
+      <p id="cuenta-identidad"></p>
+      <div class="lista-cuenta">
+        <button class="btn-o" type="button" data-cuenta-ir="configuracion">Configuración</button>
+        <button class="btn-o" type="button" id="cuenta-salir">Cerrar sesión</button>
+      </div>
+    </div>
+    <div data-cuenta-panel="configuracion" hidden>
+      <div class="lista-cuenta">
+        <button class="btn-o" type="button" data-cuenta-ir="perfil">Editar perfil</button>
+        <button class="btn-o" type="button" data-cuenta-ir="correo">Cambiar contraseña</button>
+        <button class="btn-o" type="button" data-cuenta-ir="accesibilidad">Accesibilidad</button>
+        <button class="btn-o peligro" type="button" data-cuenta-ir="borrar">Borrar cuenta</button>
+      </div>
+    </div>
+    <form class="form lista-cuenta" id="f-perfil" data-cuenta-panel="perfil" hidden>
+      <img id="cuenta-foto-previa" alt="Foto de perfil" width="72" height="72" hidden>
+      <label for="cuenta-foto">Foto de perfil (JPG, PNG o WebP, hasta 1 MB)</label>
+      <input id="cuenta-foto" type="file" accept="image/jpeg,image/png,image/webp">
+      <label><input id="cuenta-quitar-foto" type="checkbox"> Quitar foto actual</label>
+      <label for="cuenta-telefono">Número de teléfono</label>
+      <input id="cuenta-telefono" type="tel" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" autocomplete="tel" required>
+      <label for="cuenta-correo">Correo electrónico</label>
+      <input id="cuenta-correo" type="email" maxlength="254" autocomplete="email" required>
+      <button class="btn" type="submit">Guardar perfil</button>
+    </form>
+    <form class="form lista-cuenta" id="f-cuenta-correo" data-cuenta-panel="correo" hidden>
+      <label for="c-correo">Confirma el correo de tu cuenta</label>
+      <input id="c-correo" type="email" maxlength="254" autocomplete="email" required>
+      <button class="btn" type="submit">Continuar</button>
+    </form>
+    <form class="form lista-cuenta" id="f-cuenta-codigo" data-cuenta-panel="codigo" hidden>
+      <p>Código de demostración: <strong>159852</strong>. El envío de correo es simulado.</p>
+      <label for="c-codigo">Código de seis dígitos</label>
+      <input id="c-codigo" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
+      <button class="btn" type="submit">Validar código</button>
+    </form>
+    <form class="form lista-cuenta" id="f-cuenta-clave" data-cuenta-panel="clave" hidden>
+      <label for="c-clave">Nueva contraseña (mínimo 6 caracteres)</label>
+      <input id="c-clave" type="password" minlength="6" maxlength="128" autocomplete="new-password" required>
+      <label for="c-repetir">Confirma la nueva contraseña</label>
+      <input id="c-repetir" type="password" minlength="6" maxlength="128" autocomplete="new-password" required>
+      <button class="btn" type="submit">Cambiar contraseña</button>
+    </form>
+    <form class="form lista-cuenta" id="f-accesibilidad" data-cuenta-panel="accesibilidad" hidden>
+      <label><input id="c-contraste" type="checkbox"> Activar alto contraste</label>
+      <label><input id="c-texto" type="checkbox"> Aumentar el tamaño del texto</label>
+      <button class="btn" type="submit">Guardar preferencias</button>
+    </form>
+    <form class="form lista-cuenta" id="f-borrar-cuenta" data-cuenta-panel="borrar" hidden>
+      <p>Se eliminarán tu cuenta, tu perfil y los reportes, avisos y borradores asociados a ella en este navegador.</p>
+      <label for="c-borrar-clave">Confirma con tu contraseña actual</label>
+      <input id="c-borrar-clave" type="password" maxlength="128" autocomplete="current-password" required>
+      <button class="btn peligro" type="submit">Eliminar mi cuenta</button>
+    </form>
+    <p id="cuenta-estado" role="status"></p>
+  </dialog>
+
+  <script src="../cuentas/base.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cuentas.js"></script>
+</body>
+</html>
